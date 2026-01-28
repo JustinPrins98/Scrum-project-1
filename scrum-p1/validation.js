@@ -49,23 +49,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         
         if (isValid) {
-            submitBtn.textContent = 'Verzenden...';
-            submitBtn.disabled = true;
+            // Verander alleen de tekst van de knop om de gebruiker feedback te geven
+            submitBtn.textContent = 'Bezig met uploaden...';
+            submitBtn.disabled = True;
+
+            // WEG: De setTimeout, alert en form.reset()
+            // Jouw andere script (supabase.js) handelt nu de rest af!
             
-            // Simulate form submission
-            setTimeout(() => {
-                alert('Schadeformulier succesvol ingediend! ✓');
-                form.reset();
-                submitBtn.textContent = 'Schade indienen';
-                submitBtn.disabled = false;
-            }, 1500);
         } else {
-            // Scroll to first error
+            // Dit gedeelte laten we staan voor de gebruiksvriendelijkheid
             const firstError = form.querySelector('input:invalid');
             if (firstError) {
                 firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 firstError.focus();
             }
+            // Zorg dat de submit NIET doorgaat als het niet valid is
+            e.stopImmediatePropagation(); 
+            e.preventDefault();
         }
     });
     
